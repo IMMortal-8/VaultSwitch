@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultSwitch</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VaultSwitch</div>
+          <div class="brand-sub" data-i18n="subtitle">مبدّل حسابات محلي مشفّر 100%</div>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <span class="pill pill-safe" data-i18n="badgeOffline">محلي 100% — بدون إنترنت</span>
+        <span class="pill pill-crypto" id="vault-state-pill">...</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btn-lang" type="button">EN</button>
+        <button class="btn btn-ghost hidden" id="btn-activity" type="button" data-i18n="btnActivity">سجل الجلسة</button>
+        <button class="btn btn-ghost hidden" id="btn-settings" type="button" data-i18n="btnSettings">الأمان والإعدادات</button>
+        <button class="btn btn-danger-outline hidden" id="btn-lock" type="button" data-i18n="btnLock">قفل الخزنة</button>
+      </div>
+    </header>
+
+    <!-- View 1: Initialize Vault (First Run) -->
+    <main class="auth-stage hidden" id="view-setup">
+      <section class="auth-card">
+        <div class="auth-header">
+          <h1 data-i18n="setupTitle">إنشاء الخزنة المشفّرة</h1>
+          <p data-i18n="setupDesc">
+            لن يتم تخزين أي حساب أو جلسة كنص مكشوف على جهازك. يتم تشفير كل شيء محلياً عبر AES-256-GCM وArgon2id.
+          </p>
+        </div>
+
+        <form id="form-setup" class="stack-md">
+          <label class="field">
+            <span data-i18n="masterPassword">كلمة المرور الرئيسية (10 أحرف على الأقل)</span>
+            <input type="password" id="setup-pw" minlength="10" required autocomplete="new-password" />
+          </label>
+          <div class="strength-bar"><div class="strength-fill" id="setup-strength-fill"></div></div>
+          <div class="hint" id="setup-strength-text"></div>
+
+          <label class="field">
+            <span data-i18n="confirmPassword">تأكيد كلمة المرور</span>
+            <input type="password" id="setup-pw2" minlength="10" required autocomplete="new-password" />
+          </label>
+
+          <label class="checkbox-row" id="setup-dpapi-row">
+            <input type="checkbox" id="setup-dpapi" checked />
+            <span data-i18n="dpapiBindLabel">ربط الخزنة بحساب Windows الحالي (DPAPI) — يمنع فك التشفير على جهاز آخر حتى مع معرفة كلمة المرور</span>
+          </label>
+
+          <button class="btn btn-primary btn-lg" type="submit" data-i18n="btnCreateVault">إنشاء وتأمين الخزنة</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- View 2: Unlock Vault -->
+    <main class="auth-stage hidden" id="view-unlock">
+      <section class="auth-card">
+        <div class="auth-header">
+          <h1 data-i18n="unlockTitle">الخزنة مقفلة</h1>
+          <p data-i18n="unlockDesc">أدخل كلمة المرور الرئيسية لفك تشفير الفهرس وحساباتك داخل الذاكرة فقط.</p>
+        </div>
+
+        <form id="form-unlock" class="stack-md">
+          <label class="field">
+            <span data-i18n="masterPassword">كلمة المرور الرئيسية</span>
+            <input type="password" id="unlock-pw" required autocomplete="current-password" />
+          </label>
+          <button class="btn btn-primary btn-lg" type="submit" data-i18n="btnUnlockVault">فتح الخزنة</button>
+        </form>
+
+        <div class="security-mini-grid">
+          <div class="mini-item"><strong data-i18n="secZeroNet">صفر اتصالات</strong><span data-i18n="secZeroNetSub">لا تحديثات، لا تقارير أعطال</span></div>
+          <div class="mini-item"><strong>AES-256-GCM</strong><span data-i18n="secKdfSub">Argon2id (128 MiB)</span></div>
+          <div class="mini-item"><strong data-i18n="secZeroPlain">صفر ملفات مكشوفة</strong><span data-i18n="secZeroPlainSub">فك التشفير في الذاكرة فقط</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 3: Main Dashboard -->
+    <div class="workspace hidden" id="view-dashboard">
+      <aside class="sidebar">
+        <div class="sidebar-title" data-i18n="platformsTitle">المنصات المدعومة</div>
+        <nav id="platform-list" class="platform-nav"></nav>
+        <div class="sidebar-footer">
+          <div class="auto-lock-note" id="auto-lock-indicator"></div>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="platform-header" id="platform-header">
+          <div class="platform-title-wrap">
+            <div class="platform-badge" id="active-platform-badge"></div>
+            <div>
+              <h2 id="active-platform-name">Steam</h2>
+              <div class="platform-meta" id="active-platform-meta"></div>
+            </div>
+          </div>
+
+          <div class="platform-toolbar">
+            <button class="btn btn-primary" id="btn-capture" type="button" data-i18n="btnCapture">حفظ الحساب الحالي</button>
+            <button class="btn btn-secondary" id="btn-add-new" type="button" data-i18n="btnAddNew">إضافة حساب جديد</button>
+            <button class="btn btn-ghost" id="btn-launch" type="button" data-i18n="btnLaunch">تشغيل</button>
+            <button class="btn btn-ghost" id="btn-close-proc" type="button" data-i18n="btnClose">إغلاق</button>
+          </div>
+        </div>
+
+        <div class="steam-options hidden" id="steam-options-bar">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-steam-offline" />
+            <span data-i18n="steamOfflineLabel">تشغيل Steam في وضع Offline عند التبديل</span>
+          </label>
+          <span class="hint" data-i18n="steamAutoNote">يقرأ VaultSwitch حسابات Steam مباشرة من loginusers.vdf ويحدّث AutoLoginUser بأمان.</span>
+        </div>
+
+        <div id="accounts-grid" class="accounts-grid"></div>
+        <div id="accounts-empty" class="empty-state hidden"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="btn-icon" id="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

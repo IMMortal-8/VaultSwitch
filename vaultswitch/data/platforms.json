@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "platforms": {
+    "steam": {
+      "id": "steam",
+      "name": "Steam",
+      "name_ar": "ستيم",
+      "handler": "steam",
+      "color": "#1b2838",
+      "accent": "#66c0f4",
+      "exe_default": "%ProgramFiles(x86)%\\Steam\\steam.exe",
+      "exes_to_end": [
+        "steam.exe",
+        "steamwebhelper.exe",
+        "GameOverlayUI.exe"
+      ],
+      "graceful_quit_args": [
+        "-shutdown"
+      ],
+      "launch_args": [],
+      "login_items": [],
+      "clear_paths": []
+    },
+    "epic": {
+      "id": "epic",
+      "name": "Epic Games",
+      "name_ar": "إيبك قيمز",
+      "handler": "generic",
+      "color": "#2a2a2a",
+      "accent": "#0078f2",
+      "exe_default": "%LocalAppData%\\Epic Games\\Launcher\\EpicGamesLauncher.exe",
+      "exe_fallbacks": [
+        "%ProgramFiles(x86)%\\Epic Games\\Launcher\\Portal\\Binaries\\Win32\\EpicGamesLauncher.exe",
+        "%ProgramFiles(x86)%\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"
+      ],
+      "exes_to_end": [
+        "EpicGamesLauncher.exe",
+        "EpicWebHelper.exe"
+      ],
+      "launch_args": [],
+      "credential_target": "LegacyGeneric:target=credentials.com.epicgames.eglv2.prod",
+      "login_items": [
+        {
+          "type": "dir",
+          "path": "%LocalAppData%\\com.epicgames.eglv2\\auth",
+          "key": "eglv2_auth",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\EpicGamesLauncher\\Saved\\Config\\WindowsEditor\\GameUserSettings.ini",
+          "key": "legacy_gus.ini",
+          "optional": true
+        }
+      ],
+      "registry_keys": [
+        {
+          "hive": "HKCU",
+          "subkey": "Software\\Epic Games\\Unreal Engine\\Identifiers",
+          "value_name": "AccountId",
+          "optional": true
+        }
+      ],
+      "clear_paths": [
+        "%LocalAppData%\\com.epicgames.eglv2\\auth",
+        "%LocalAppData%\\com.epicgames.eglv2\\EBWebView",
+        "%LocalAppData%\\EpicGamesLauncher\\Saved\\Config\\WindowsEditor\\GameUserSettings.ini"
+      ]
+    },
+    "riot": {
+      "id": "riot",
+      "name": "Riot Games",
+      "name_ar": "رايوت قيمز",
+      "handler": "generic",
+      "color": "#261317",
+      "accent": "#eb0029",
+      "exe_default": "C:\\Riot Games\\Riot Client\\RiotClientServices.exe",
+      "exes_to_end": [
+        "LeagueClient.exe",
+        "LoR.exe",
+        "VALORANT.exe",
+        "RiotClientServices.exe",
+        "RiotClientUx.exe",
+        "RiotClientUxRender.exe"
+      ],
+      "launch_args": [],
+      "login_items": [
+        {
+          "type": "dir",
+          "path": "%LocalAppData%\\Riot Games\\Riot Client\\Data\\Cookies",
+          "key": "Cookies",
+          "optional": true
+        },
+        {
+          "type": "dir",
+          "path": "%LocalAppData%\\Riot Games\\Riot Client\\Data\\Sessions",
+          "key": "Sessions",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Riot Games\\Riot Client\\Data\\RiotClientPrivateSettings.yaml",
+          "key": "RiotClientPrivateSettings.yaml",
+          "optional": false
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Riot Games\\Riot Client\\Config\\RiotClientSettings.yaml",
+          "key": "RiotClientSettings.yaml",
+          "optional": true
+        }
+      ],
+      "clear_paths": [
+        "%LocalAppData%\\Riot Games\\Riot Client\\Data\\Cookies",
+        "%LocalAppData%\\Riot Games\\Riot Client\\Data\\Sessions",
+        "%LocalAppData%\\Riot Games\\Riot Client\\Data\\RiotClientPrivateSettings.yaml",
+        "%LocalAppData%\\Riot Games\\Riot Client\\Config\\RiotClientSettings.yaml"
+      ]
+    },
+    "battlenet": {
+      "id": "battlenet",
+      "name": "Battle.net",
+      "name_ar": "باتل نت",
+      "handler": "generic",
+      "color": "#0b1a2d",
+      "accent": "#00aeff",
+      "exe_default": "%ProgramFiles(x86)%\\Battle.net\\Battle.net.exe",
+      "exes_to_end": [
+        "Battle.net.exe"
+      ],
+      "launch_args": [],
+      "login_items": [
+        {
+          "type": "json_field",
+          "path": "%AppData%\\Battle.net\\Battle.net.config",
+          "json_path": "Client.SavedAccountNames",
+          "key": "bnet_saved_account_names",
+          "optional": false
+        }
+      ],
+      "clear_paths": [
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-journal",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-wal",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-shm"
+      ],
+      "clear_json_fields": [
+        {
+          "path": "%AppData%\\Battle.net\\Battle.net.config",
+          "json_path": "Client.SavedAccountNames",
+          "value": ""
+        }
+      ]
+    },
+    "ubisoft": {
+      "id": "ubisoft",
+      "name": "Ubisoft Connect",
+      "name_ar": "يوبيسوفت كونكت",
+      "handler": "generic",
+      "color": "#111b2b",
+      "accent": "#0070ff",
+      "exe_default": "%ProgramFiles(x86)%\\Ubisoft\\Ubisoft Game launcher\\upc.exe",
+      "exes_to_end": [
+        "upc.exe",
+        "UplayService.exe",
+        "UplayWebCore.exe"
+      ],
+      "launch_args": [],
+      "login_items": [
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Ubisoft Game Launcher\\ConnectSecureStorage.dat",
+          "key": "ConnectSecureStorage.dat",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Ubisoft Game Launcher\\settings.yaml",
+          "key": "settings.yaml",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Ubisoft Game Launcher\\user.vdat",
+          "key": "user.vdat",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%LocalAppData%\\Ubisoft Game Launcher\\user.dat",
+          "key": "user.dat",
+          "optional": false
+        }
+      ],
+      "clear_paths": [
+        "%LocalAppData%\\Ubisoft Game Launcher\\ConnectSecureStorage.dat",
+        "%LocalAppData%\\Ubisoft Game Launcher\\user.vdat",
+        "%LocalAppData%\\Ubisoft Game Launcher\\user.dat"
+      ]
+    },
+    "discord": {
+      "id": "discord",
+      "name": "Discord",
+      "name_ar": "ديسكورد",
+      "handler": "generic",
+      "color": "#1e2140",
+      "accent": "#5865f2",
+      "exe_default": "%LocalAppData%\\Discord\\Update.exe",
+      "exes_to_end": [
+        "Discord.exe"
+      ],
+      "launch_args": [
+        "--processStart",
+        "Discord.exe"
+      ],
+      "login_items": [
+        {
+          "type": "dir",
+          "path": "%AppData%\\discord\\Local Storage\\leveldb",
+          "key": "LocalStorage_leveldb",
+          "optional": false
+        },
+        {
+          "type": "dir",
+          "path": "%AppData%\\discord\\Session Storage",
+          "key": "SessionStorage",
+          "optional": true
+        },
+        {
+          "type": "dir",
+          "path": "%AppData%\\discord\\Network",
+          "key": "Network",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%AppData%\\discord\\settings.json",
+          "key": "settings.json",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%AppData%\\discord\\Preferences",
+          "key": "Preferences",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%AppData%\\discord\\Network Persistent State",
+          "key": "NetworkPersistentState",
+          "optional": true
+        },
+        {
+          "type": "file",
+          "path": "%AppData%\\discord\\TransportSecurity",
+          "key": "TransportSecurity",
+          "optional": true
+        }
+      ],
+      "clear_paths": [
+        "%AppData%\\discord\\Local Storage\\leveldb",
+        "%AppData%\\discord\\Session Storage",
+        "%AppData%\\discord\\Network",
+        "%AppData%\\discord\\settings.json",
+        "%AppData%\\discord\\Preferences",
+        "%AppData%\\discord\\Network Persistent State",
+        "%AppData%\\discord\\TransportSecurity"
+      ]
+    },
+    "ea": {
+      "id": "ea",
+      "name": "EA Desktop",
+      "name_ar": "إي إيه ديسكتوب",
+      "handler": "generic",
+      "color": "#1c1217",
+      "accent": "#ff4747",
+      "exe_default": "%ProgramFiles%\\Electronic Arts\\EA Desktop\\EA Desktop\\EADesktop.exe",
+      "exes_to_end": [
+        "EADesktop.exe",
+        "EABackgroundService.exe"
+      ],
+      "launch_args": [],
+      "login_items": [
+        {
+          "type": "dir",
+          "path": "%LocalAppData%\\Electronic Arts\\EA Desktop",
+          "key": "LocalAppData_EADesktop",
+          "exclude_extensions": [
+            ".log"
+          ],
+          "exclude_dirs": [
+            "CEF",
+            "Logs"
+          ],
+          "optional": false
+        },
+        {
+          "type": "dir",
+          "path": "%ProgramData%\\EA Desktop",
+          "key": "ProgramData_EADesktop",
+          "exclude_extensions": [
+            ".log"
+          ],
+          "optional": true
+        }
+      ],
+      "clear_paths": [
+        "%LocalAppData%\\Electronic Arts\\EA Desktop\\cookie.ini",
+        "%LocalAppData%\\Electronic Arts\\EA Desktop\\telemetry.ini",
+        "%ProgramData%\\EA Desktop"
+      ]
+    }
+  }
+}
