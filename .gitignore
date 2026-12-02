@@ -4,9 +4,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-dist/
+dist/*
+!dist/VaultSwitch.exe
 build/
 *.spec
+!VaultSwitch.spec
 Vault/
 *.vblob
 vault.meta.json
